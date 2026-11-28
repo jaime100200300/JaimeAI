@@ -16,7 +16,8 @@ class Engine:
     def __init__(self):
         self.dictionary = {
             "python": "A prgoramming language used to make me :)",
-            "jaime": "The creator of me uhh he's cool without him I wouldn't exist",
+            "jaime": "The creator of me uhh he's cool without him I wouldn't exist.",
+            "john": "John is a mysterious figure who is often associated with chaos and unpredictability. He is known for his enigmatic presence and his ability to stir up trouble wherever he goes.",
         }
         self.isAsking = False
         self.question = None
