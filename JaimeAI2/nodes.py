@@ -45,6 +45,10 @@ class MakeWhatNode(Node):
 # ===== COMMAND NODES =====
 
 @dataclass
+class ThankNode(Node):
+    pass
+
+@dataclass
 class SolveNode(Node):
     expr: list  # list of tokens or strings
 

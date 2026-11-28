@@ -15,7 +15,8 @@ class Engine:
 
     def __init__(self):
         self.dictionary = {
-            "python": "A prgoramming language used to make me :)"
+            "python": "A prgoramming language used to make me :)",
+            "jaime": "The creator of me uhh he's cool without him I wouldn't exist",
         }
         self.isAsking = False
         self.question = None
@@ -75,6 +76,21 @@ class Engine:
 
             if isinstance(node, MakeWhatNode):
                 self.handle_makewhat(index, total)
+                return
+
+            if isinstance(node, ThankNode):
+                slow(random.choice([
+                    "You're welcome, bro.",
+                    "No problem, dude.",
+                    "Anytime, my chaotic entity.",
+                    "I exist to serve you.",
+                    "No worries, mortal.",
+                    "I am but a humble AI.",
+                    "Of course, bro. Always here for you.",
+                    "You got it, dude.",
+                    "My pleasure, user.",
+                    "I live to assist you.",
+                ]))
                 return
 
 

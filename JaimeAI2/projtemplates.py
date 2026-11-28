@@ -678,10 +678,14 @@ pythonrandom = random.choice([
     """# dice_roller
 import random
 print("You rolled:", random.randint(1, 6))
+
+# ai creator here, uhh i had no ideas when making this, so i just made a dice roller. enjoy.
 """,
 """# coin_flip
 import random
 print(random.choice(["Heads", "Tails"]))
+
+# you know i should start making these longer.
 """,
 """# password_gen
 import random, string

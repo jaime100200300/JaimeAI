@@ -66,6 +66,27 @@ class Parser:
         # -----------------------------
         # RUN COMMAND
         # -----------------------------
+        if tok.type == TokenType.WORD and (tok.value == "thank" or tok.value == "thanks"):
+            self.advance()
+            tok = self.current()
+
+            # optional "you"
+            if tok and tok.type == TokenType.WORD and tok.value == "you":
+                self.advance()
+                tok = self.current()
+
+            # optional "bro" "bruh "dude" "yo"
+            if tok and tok.type == TokenType.WORD and tok.value in ("bro", "bruh", "dude", "yo"):
+                self.advance()
+                tok = self.current()
+
+            # optional anything, just skips through all the tokens until the message ends, so it can be like "thanks bro for helping me out" or "thank you bruh for the help" or "thanks dude for the assist" or "thank you yo for the support" and it will still work
+            while tok and tok.type == TokenType.WORD:
+                self.advance()
+                tok = self.current()
+
+
+            return ThankNode()
         if tok.type == TokenType.WORD and tok.value == "run":
             self.advance()
             tok = self.current()
