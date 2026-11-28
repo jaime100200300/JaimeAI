@@ -1,3 +1,3 @@
 # JaimeAI
-JaimeAI is an AI.
-blablablaaaaaaaaaaaaaaaaaaaaa testing blablaaaaaa
+
+Jaime AI is jaime ai.
