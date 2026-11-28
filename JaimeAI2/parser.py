@@ -240,7 +240,7 @@ class Parser:
 
             return WaitSecondsNode(num)
 
-        if tok.type == TokenType.WORD and tok.value in ("hello", "hi", "wassup", "waddup", "hey"):
+        if tok.type == TokenType.WORD and tok.value in ("hello", "hi", "wassup", "waddup", "hey", "yo"):
             self.advance()
             tok = self.current()
 
@@ -250,7 +250,7 @@ class Parser:
                 tok = self.current()   # <-- FIX
 
             # optional "bro" or "dude"
-            if tok and tok.type == TokenType.WORD and tok.value in ("bro", "dude"):
+            if tok and tok.type == TokenType.WORD and tok.value in ("bro", "dude", "wassup", "waddup", "yo"):
                 self.advance()
                 tok = self.current()   # <-- FIX
 
@@ -266,7 +266,7 @@ class Parser:
             tok = self.current()
 
             # skip optional "bro" or "dude"
-            if tok and tok.type == TokenType.WORD and tok.value in ("bro", "dude"):
+            if tok and tok.type == TokenType.WORD and tok.value in ("bro", "dude", "wassup", "waddup", "yo"):
                 self.advance()
 
             return ByeNode()
