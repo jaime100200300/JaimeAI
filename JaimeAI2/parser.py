@@ -254,8 +254,8 @@ class Parser:
                 self.advance()
                 tok = self.current()   # <-- FIX
 
-            # optional "!"
-            if tok and tok.type == TokenType.EXCLAMATION:
+            #optional all
+            while tok and tok.type == TokenType.WORD:
                 self.advance()
                 tok = self.current()   # <-- FIX
 
