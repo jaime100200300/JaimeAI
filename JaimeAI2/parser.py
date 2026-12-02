@@ -48,6 +48,11 @@ class Parser:
 
             if tok is None:
                 break
+            while tok is not None and (
+                tok.type == TokenType.WORD and tok.value in ("so", "uh", "uhh", "umm", "ummm", "like")
+            ):
+                self.advance()
+                tok = self.current()
 
         return nodes
 
