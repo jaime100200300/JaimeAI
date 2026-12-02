@@ -239,8 +239,9 @@ class Parser:
                 self.advance()
 
             return WaitSecondsNode(num)
-
-        if tok.type == TokenType.WORD and tok.value in ("hello", "hi", "wassup", "waddup", "hey", "yo"):
+        
+        if tok.type == TokenType.WORD and tok.value in ("hello", "hi", "wassup", "waddup", "hey", "yo", "yoo", "yooo", "yoooo", "yooooo"):
+            # supports all yo variations, like "yoo", "yooo", "yoooo", "yooooo", etc.
             self.advance()
             tok = self.current()
 
@@ -250,7 +251,7 @@ class Parser:
                 tok = self.current()   # <-- FIX
 
             # optional "bro" or "dude"
-            if tok and tok.type == TokenType.WORD and tok.value in ("bro", "dude", "wassup", "waddup", "yo"):
+            if tok and tok.type == TokenType.WORD and tok.value in ("bro", "dude", "wassup", "waddup", "yo", "yoo", "yooo", "yoooo", "yooooo"):
                 self.advance()
                 tok = self.current()   # <-- FIX
 
@@ -266,7 +267,7 @@ class Parser:
             tok = self.current()
 
             # skip optional "bro" or "dude"
-            if tok and tok.type == TokenType.WORD and tok.value in ("bro", "dude", "wassup", "waddup", "yo"):
+            if tok and tok.type == TokenType.WORD and tok.value in ("bro", "dude", "wassup", "waddup", "yo", "yoo", "yooo", "yoooo", "yooooo"):
                 self.advance()
 
             return ByeNode()
